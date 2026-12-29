@@ -56,11 +56,11 @@ The preceding four parameters need to be set in the demo configuration file
 <?php
 return[
     //clientID
-    'clientID' => "beECXaQzYZOvr5DgrSw3ntX4lfZOfoJwDtFMX2N0UOc",
+    'clientID' => "YOUR_CLIENT_ID",
     //clientSecret
-    'clientSecret'=>"Y9Mo9s4fzRxo23dvzFO8h1v5FX5pp3xYKAqGicDuG70",
+    'clientSecret'=>"YOUR_CLIENT_SECRET",
     //callback address
-    'redirectURL'=>"https://e820-43-230-206-233.ngrok.io/oauth_sdk/redirect_uri/",
+    'redirectURL'=>"https://your-app.example.com/oauth_sdk/redirect_uri/",
     //Permission to apply for
     'Scopes' => [
         "read_product", "write_product","read_shop","write_shop"
@@ -71,7 +71,7 @@ return[
         "TokenURL"=>"/admin/oauth/token",
     ],
     // Shop domain name, if not set, the default domain name is myshoplaza.com
-    "doMain" => "preview.shoplazza.com",
+    "doMain" => "myshoplaza.com",
     // The path intercepted by the request method
     "requestPath"=>"oauth_sdk/app_uri",
     // The path intercepted by the callback method
@@ -486,9 +486,9 @@ require 'lib/Oauth2.php';
 use PHPShoplazza\Oauth2;
 
 $tokenArray = Oauth2::GetAccessToken(
-    "https://panda.preview.shoplazza.com/admin/oauth/token",
-    "beECXaQzYZOvr5DgrSw3ntX4lfZOfoJwDtFMX2N0UOc",
-    "Y9Mo9s4fzRxo23dvzFO8h1v5FX5pp3xYKAqGicDuG70",
+    "https://your-store.myshoplaza.com/admin/oauth/token",
+    "YOUR_CLIENT_ID",
+    "YOUR_CLIENT_SECRET",
     array(
         "grant_type" => "authorization_code",
         "code" => array("code"),
@@ -506,15 +506,15 @@ require 'lib/Oauth2.php';
 use PHPShoplazza\Oauth2;
 
 $oauthObj=new Oauth2(
-    "beECXaQzYZOvr5DgrSw3ntX4lfZOfoJwDtFMX2N0UOc",
-    "Y9Mo9s4fzRxo23dvzFO8h1v5FX5pp3xYKAqGicDuG70",
-    "https://2fec-43-230-206-233.ngrok.io/oauth_sdk/redirect_uri/",
+    "YOUR_CLIENT_ID",
+    "YOUR_CLIENT_SECRET",
+    "https://your-app.example.com/oauth_sdk/redirect_uri/",
     array("read_product", "write_product"),
 );
 
 
 $res =$oauthObj->Exchange(
-    "panda.preview.shoplazza.com",
+    "your-store.myshoplaza.com",
     "code",
 );
 
@@ -531,15 +531,15 @@ require 'lib/Oauth2.php';
 use PHPShoplazza\Oauth2;
 
 $oauthObj=new Oauth2(
-    "beECXaQzYZOvr5DgrSw3ntX4lfZOfoJwDtFMX2N0UOc",
-    "Y9Mo9s4fzRxo23dvzFO8h1v5FX5pp3xYKAqGicDuG70",
-    "https://2fec-43-230-206-233.ngrok.io/oauth_sdk/redirect_uri/",
+    "YOUR_CLIENT_ID",
+    "YOUR_CLIENT_SECRET",
+    "https://your-app.example.com/oauth_sdk/redirect_uri/",
     array("read_product", "write_product"),
 );
 
 
 $res =$oauthObj->RefreshToken(
-    "panda.preview.shoplazza.com",
+    "your-store.myshoplaza.com",
     "token",
 );
 
@@ -555,15 +555,15 @@ require 'lib/Oauth2.php';
 use PHPShoplazza\Oauth2;
 
 $oauthObj=new Oauth2(
-    "beECXaQzYZOvr5DgrSw3ntX4lfZOfoJwDtFMX2N0UOc",
-    "Y9Mo9s4fzRxo23dvzFO8h1v5FX5pp3xYKAqGicDuG70",
-    "https://2fec-43-230-206-233.ngrok.io/oauth_sdk/redirect_uri/",
+    "YOUR_CLIENT_ID",
+    "YOUR_CLIENT_SECRET",
+    "https://your-app.example.com/oauth_sdk/redirect_uri/",
     array("read_product", "write_product"),
 );
 
 
 $res =$oauthObj->AuthCodeUrl(
-    "panda.preview.shoplazza.com",
+    "your-store.myshoplaza.com",
     array(
         "state"=>"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
     ),
@@ -579,13 +579,13 @@ use PHPShoplazza\Oauth2Middleware;
 
 $middleware = new Oauth2Middleware(
     //set clientID
-    "beECXaQzYZOvr5DgrSw3ntX4lfZOfoJwDtFMX2N0UOc",
+    "YOUR_CLIENT_ID",
     //set $ClientSecret
-    "Y9Mo9s4fzRxo23dvzFO8h1v5FX5pp3xYKAqGicDuG70",
+    "YOUR_CLIENT_SECRET",
     //Specify optional request permissions.
     array("read_product", "write_product"),
     //set callback address
-    "https://2fec-43-230-206-233.ngrok.io/oauth_sdk/redirect_uri/",
+    "https://your-app.example.com/oauth_sdk/redirect_uri/",
     array(
         "AuthURL" => "/admin/oauth/authorize",
         "TokenURL" => "/admin/oauth/token",),
