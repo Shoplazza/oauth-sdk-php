@@ -54,9 +54,9 @@ Route::get('/openapi_test', function () {
 
 //Route::get('/oauth_sdk/app_uri',function ( ){
 //    $middleware = new Oauth2Middleware(
-//        "beECXaQzYZOvr5DgrSw3ntX4lfZOfoJwDtFMX2N0UOc",
-//        "Y9Mo9s4fzRxo23dvzFO8h1v5FX5pp3xYKAqGicDuG70",
-//        "https://2fec-43-230-206-233.ngrok.io/oauth_sdk/redirect_uri/",
+//        "YOUR_CLIENT_ID",
+//        "YOUR_CLIENT_SECRET",
+//        "https://your-app.example.com/oauth_sdk/redirect_uri/",
 //        array("read_product", "write_product"),
 //    );
 //
@@ -65,9 +65,9 @@ Route::get('/openapi_test', function () {
 //
 //Route::get('/oauth_sdk/redirect_uri/',function ( ){
 //    $middleware = new Oauth2Middleware(
-//        "beECXaQzYZOvr5DgrSw3ntX4lfZOfoJwDtFMX2N0UOc",
-//        "Y9Mo9s4fzRxo23dvzFO8h1v5FX5pp3xYKAqGicDuG70",
-//        "https://2fec-43-230-206-233.ngrok.io/oauth_sdk/redirect_uri/",
+//        "YOUR_CLIENT_ID",
+//        "YOUR_CLIENT_SECRET",
+//        "https://your-app.example.com/oauth_sdk/redirect_uri/",
 //        array("read_product", "write_product"),
 //    );
 //
@@ -77,9 +77,9 @@ Route::get('/openapi_test', function () {
 
 //Route::domain('')->group(function (){
 //    $middleware = new Oauth2Middleware(
-//        "beECXaQzYZOvr5DgrSw3ntX4lfZOfoJwDtFMX2N0UOc",
-//        "Y9Mo9s4fzRxo23dvzFO8h1v5FX5pp3xYKAqGicDuG70",
-//        "https://2fec-43-230-206-233.ngrok.io/oauth_sdk/redirect_uri/",
+//        "YOUR_CLIENT_ID",
+//        "YOUR_CLIENT_SECRET",
+//        "https://your-app.example.com/oauth_sdk/redirect_uri/",
 //        array("read_product", "write_product"),
 //    );
 //

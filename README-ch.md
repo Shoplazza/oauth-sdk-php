@@ -58,11 +58,11 @@
 <?php
 return[
     //ID用于验证身份。
-    'clientID' => "beECXaQzYZOvr5DgrSw3ntX4lfZOfoJwDtFMX2N0UOc",
+    'clientID' => "YOUR_CLIENT_ID",
     //ID用于验证身份。
-    'clientSecret'=>"Y9Mo9s4fzRxo23dvzFO8h1v5FX5pp3xYKAqGicDuG70",
+    'clientSecret'=>"YOUR_CLIENT_SECRET",
     //你的App重定向地址，通常是由店铺重定向到你的App时的地址。
-    'redirectURL'=>"https://17d3-43-230-206-233.ngrok.io/oauth_sdk/redirect_uri/",
+    'redirectURL'=>"https://your-app.example.com/oauth_sdk/redirect_uri/",
     'Scopes' => [
         "read_product", "write_product","read_shop","write_shop"
     ],
@@ -491,9 +491,9 @@ require 'lib/Oauth2.php';
 use PHPShoplazza\Oauth2;
 
 $tokenArray = Oauth2::GetAccessToken(
-    "https://panda.preview.shoplazza.com/admin/oauth/token",
-    "beECXaQzYZOvr5DgrSw3ntX4lfZOfoJwDtFMX2N0UOc",
-    "Y9Mo9s4fzRxo23dvzFO8h1v5FX5pp3xYKAqGicDuG70",
+    "https://your-store.myshoplaza.com/admin/oauth/token",
+    "YOUR_CLIENT_ID",
+    "YOUR_CLIENT_SECRET",
     array(
         "grant_type" => "authorization_code",
         "code" => array("code"),
@@ -511,15 +511,15 @@ require 'lib/Oauth2.php';
 use PHPShoplazza\Oauth2;
 
 $oauthObj=new Oauth2(
-    "beECXaQzYZOvr5DgrSw3ntX4lfZOfoJwDtFMX2N0UOc",
-    "Y9Mo9s4fzRxo23dvzFO8h1v5FX5pp3xYKAqGicDuG70",
-    "https://2fec-43-230-206-233.ngrok.io/oauth_sdk/redirect_uri/",
+    "YOUR_CLIENT_ID",
+    "YOUR_CLIENT_SECRET",
+    "https://your-app.example.com/oauth_sdk/redirect_uri/",
     array("read_product", "write_product"),
 );
 
 
 $res =$oauthObj->Exchange(
-    "panda.preview.shoplazza.com",
+    "your-store.myshoplaza.com",
     "code",
 );
 
@@ -535,15 +535,15 @@ require 'lib/Oauth2.php';
 use PHPShoplazza\Oauth2;
 
 $oauthObj=new Oauth2(
-    "beECXaQzYZOvr5DgrSw3ntX4lfZOfoJwDtFMX2N0UOc",
-    "Y9Mo9s4fzRxo23dvzFO8h1v5FX5pp3xYKAqGicDuG70",
-    "https://2fec-43-230-206-233.ngrok.io/oauth_sdk/redirect_uri/",
+    "YOUR_CLIENT_ID",
+    "YOUR_CLIENT_SECRET",
+    "https://your-app.example.com/oauth_sdk/redirect_uri/",
     array("read_product", "write_product"),
 );
 
 
 $res =$oauthObj->RefreshToken(
-    "panda.preview.shoplazza.com",
+    "your-store.myshoplaza.com",
     "token",
 );
 
@@ -559,15 +559,15 @@ require 'lib/Oauth2.php';
 use PHPShoplazza\Oauth2;
 
 $oauthObj=new Oauth2(
-    "beECXaQzYZOvr5DgrSw3ntX4lfZOfoJwDtFMX2N0UOc",
-    "Y9Mo9s4fzRxo23dvzFO8h1v5FX5pp3xYKAqGicDuG70",
-    "https://2fec-43-230-206-233.ngrok.io/oauth_sdk/redirect_uri/",
+    "YOUR_CLIENT_ID",
+    "YOUR_CLIENT_SECRET",
+    "https://your-app.example.com/oauth_sdk/redirect_uri/",
     array("read_product", "write_product"),
 );
 
 
 $res =$oauthObj->AuthCodeUrl(
-    "panda.preview.shoplazza.com",
+    "your-store.myshoplaza.com",
     array(
         "state"=>"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
     ),
@@ -583,11 +583,11 @@ use PHPShoplazza\Oauth2Middleware;
 
 $middleware = new Oauth2Middleware(
     //设置  ClientID
-    "beECXaQzYZOvr5DgrSw3ntX4lfZOfoJwDtFMX2N0UOc",
+    "YOUR_CLIENT_ID",
     //设置  ClientSecret
-    "Y9Mo9s4fzRxo23dvzFO8h1v5FX5pp3xYKAqGicDuG70",
+    "YOUR_CLIENT_SECRET",
     //指定回调地址的连接
-    "https://2fec-43-230-206-233.ngrok.io/oauth_sdk/redirect_uri/",
+    "https://your-app.example.com/oauth_sdk/redirect_uri/",
     //指定可选的请求权限。
     array("read_product", "write_product"),
     array(
